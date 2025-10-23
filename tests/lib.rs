@@ -395,6 +395,16 @@ fn canonicalize_idempotency() {
     }
 }
 
+#[test]
+fn benchmark_solve_hard() {
+    let sudokus = read_sudokus(include_str!("./banks/hard_sudokus.txt"));
+    let solutions = read_sudokus(include_str!("./banks/hard_sudokus_solutions.txt"));
+    for (sudoku, solution) in sudokus.into_iter().zip(solutions) {
+        let solved = sudoku.solution().unwrap();
+        assert_eq!(solved, solution);
+    }
+}
+
 #[allow(unused)]
 // as it stands SudokuLine seems to be unnameable because it is not exported
 // compile time check to see if it is constructable and printable
